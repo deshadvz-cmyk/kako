@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kabab & Kofta - Original Taste Since 1998</title>
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+<style>
+
+:root{
+    --gold:#FFD700;
+    --dark:#0c0c0c;
+    --burgundy:#8B0000;
+    --white:#fefefe;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:var(--dark);
+    font-family:'Montserrat',sans-serif;
+    color:var(--white);
+    height: 100vh;
+}
+
+/* ---------------- NAVBAR ---------------- */
+
+.navbar{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:70px;
+    background:#121212;
+    
+    backdrop-filter: blur(8px);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:0 40px;
+    z-index:1000;
+    border-bottom:1px solid rgba(255,215,0,0.2);
+}
+
+.nav-logo img{
+    height:55px;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--gold);
+    font-weight:700;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:var(--white);
+}
+
+/* Mobile toggle */
+.menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:4px;
+    cursor:pointer;
+}
+
+.menu-toggle span{
+    width:28px;
+    height:3px;
+    background:var(--gold);
+    border-radius:3px;
+}
+
+/* -------------- HERO SECTION ---------------- */
+
+.hero{
+    margin-top:70px;
+    height:90vh;
+    background: url('https://www.google.com/maps/place/Bremer/@31.0443397,31.3653771,3a,75y,90t/data=!3m8!1e2!3m6!1sCIHM0ogKEICAgIDU4eLsnwE!2e10!3e12!6shttps:%2F%2Flh3.googleusercontent.com%2Fgps-cs-s%2FAG0ilSxsF6z4mbGuZOOv5xsWpvDQxSQpfAFWxN0FVOD5aGPeG6GukGMWCflqMdoMIpMcEjXUaC83uqlqxH4OvMkwYTC7Fjj8iOa0HLrw_1gUUXSNtV8qMqpJGE1WLD3F4YUJUJUHIFhO4g%3Dw189-h86-k-no!7i1188!8i540!4m7!3m6!1s0x14f79dd01c551c39:0x56b88bb95edc3b93!8m2!3d31.0443251!4d31.36549!10e5!16s%2Fg%2F11b_2qk1bn?entry=ttu&g_ep=EgoyMDI1MTExNi4wIKXMDSoASAFQAw%3D%3D#') center/cover no-repeat;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:20px;
+
+    /* أنيميشن دخول */
+    opacity: 0;
+    transform: translateY(30px);
+    animation: heroFadeIn 1s ease-out forwards;
+    animation-delay: 0.3s;
+}
+@keyframes heroFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.hero-content{
+    background:rgba(0,0,0,0.55);
+    padding:35px;
+    border-radius:15px;
+    backdrop-filter:blur(4px);
+}
+
+.hero h1{
+    font-size:3.4rem;
+    color:var(--gold);
+    font-weight:900;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:1.2rem;
+    margin-bottom:25px;
+}
+
+.cta-btn{
+    padding:12px 25px;
+    background:var(--burgundy);
+    border:none;
+    color:var(--white);
+    font-weight:700;
+    border-radius:25px;
+    cursor:pointer;
+    transition:0.3s;
+    text-decoration:none;
+}
+
+.cta-btn:hover{
+    background:#a30000;
+}
+
+/* -------------- ABOUT ---------------- */
+
+.about{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.about h2{
+    font-size:2.3rem;
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.about p{
+    max-width:700px;
+    margin:auto;
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+/* -------------- FEATURED DISHES ---------------- */
+
+.dishes{
+    padding:80px 20px;
+}
+
+.dishes h2{
+    text-align:center;
+    color:var(--gold);
+    margin-bottom:45px;
+    font-size:2.2rem;
+}
+
+.dish-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.dish-card{
+    background:#111;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.4);
+    transition:0.3s;
+    text-align:center;
+}
+
+.dish-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 8px 16px rgba(0,0,0,0.6);
+}
+
+.dish-card img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+/* -------------- MENU SECTION ---------------- */
+
+.menu-section{
+    padding:80px 20px;
+}
+
+.menu-section h2{
+    text-align:center;
+    color:var(--gold);
+    margin-bottom:30px;
+    font-size:2.2rem;
+}
+
+.menu-list{
+    max-width:650px;
+    margin:auto;
+    list-style:none;
+}
+
+.menu-item{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 10px;
+    border-bottom:1px solid rgba(255,215,0,0.2);
+    font-size:1.1rem;
+}
+
+/* -------------- REVIEWS ---------------- */
+
+.reviews{
+    padding:80px 20px;
+    background:#111;
+}
+
+.reviews h2{
+    text-align:center;
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.review-grid{
+    max-width:800px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+}
+
+.review-grid img{
+    width:100%;
+    border-radius:12px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.5);
+    transition:0.3s;
+}
+
+.review-grid img:hover{
+    transform:scale(1.05);
+}
+
+/* -------------- CONTACT ---------------- */
+
+.contact{
+    padding:80px 20px;
+    text-align:center;
+}
+
+.contact h2{
+    color:var(--gold);
+    margin-bottom:15px;
+}
+
+.contact p{
+    font-size:1.1rem;
+}
+
+/* -------------- FOOTER ---------------- */
+
+footer{
+    text-align:center;
+    padding:25px;
+    background:#000;
+    color:var(--gold);
+    border-top:1px solid rgba(255,215,0,0.3);
+}
+
+/* --------- Mobile -------- */
+
+@media(max-width:768px){
+
+    .nav-links{
+        position:fixed;
+        top:70px;
+        right:0;
+        background:#000;
+        width:200px;
+        padding:25px;
+        border-left:1px solid var(--gold);
+        flex-direction:column;
+        gap:20px;
+
+        /* انيميشن السلايد */
+        transform: translateX(220px);
+        transition: transform 0.4s ease;
+        display:flex;
+    }
+
+    .nav-links.active{
+        transform: translateX(0);
+    }
+
+    .nav-links.closing{
+        transform: translateX(220px);
+    }
+
+    .menu-toggle{
+        display:flex;
+    }
+
+    .hero h1{
+        font-size:2.4rem;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="nav-logo">
+        <img src="images/logo-banner.png" alt="logo">
+    </div>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#dishes">Featured</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="menu-toggle" id="menuToggle">
+        <span></span><span></span><span></span>
+    </div>
+
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+    <div class="hero-content">
+        <h1>Kabab & Kofta</h1>
+        <p>The Original Taste of Charcoal Since 1998</p>
+        <a class="cta-btn" href="https://wa.me/201026505945" target="_blank">Order Now</a>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+    <h2>Who We Are</h2>
+    <p>
+        Established in Cairo in 1998, Kabab & Kofta has been serving authentic charcoal–grilled flavors
+        made with passion, high–quality ingredients, and a true Egyptian spirit.
+    </p>
+</section>
+
+<!-- FEATURED DISHES -->
+<section class="dishes" id="dishes">
+    <h2>Featured Dishes</h2>
+    <div class="dish-grid">
+
+        <div class="dish-card">
+            <img src="images/slide1.jpeg" alt="">
+            <h3>Charcoal Kofta</h3>
+        </div>
+
+        <div class="dish-card">
+            <img src="images/slide2.jpeg" alt="">
+            <h3>Special Kabab</h3>
+        </div>
+
+        <div class="dish-card">
+            <img src="images/slide3.jpeg" alt="">
+            <h3>Grilled Kabab</h3>
+        </div>
+
+    </div>
+</section>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+    <h2>Our Menu</h2>
+
+    <ul class="menu-list">
+        <li class="menu-item"><span>Beef Kabab</span> <span>120 EGP</span></li>
+        <li class="menu-item"><span>Lamb Kofta</span> <span>100 EGP</span></li>
+        <li class="menu-item"><span>Shish Tawook</span> <span>95 EGP</span></li>
+        <li class="menu-item"><span>Grilled Chicken</span> <span>90 EGP</span></li>
+        <li class="menu-item"><span>Mixed Grill</span> <span>160 EGP</span></li>
+    </ul>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+    <h2>What Our Customers Say</h2>
+
+    <div class="review-grid">
+        <img src="images/reviwes/rev2.jpeg">
+        <img src="images/reviwes/rev3.jpeg">
+        <img src="images/reviwes/rev4.jpeg">
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+    <h2>Contact Us</h2>
+    <p>Nasr City – Cairo</p>
+    <p><i class="fa fa-phone"></i> 01026505945</p>
+    <p><i class="fa fa-phone"></i> 01507374312</p>
+    <p>Email: desha.dvz@gmail.com</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2025 Kabab & Kofta – All Rights Reserved
+</footer>
+
+<!-- SCRIPT -->
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle.addEventListener("click", () => {
+
+    if (!navLinks.classList.contains("active")) {
+        // فتح القائمة
+        navLinks.classList.remove("closing");
+        navLinks.classList.add("active");
+
+    } else {
+        // غلق القائمة بانيميشن
+        navLinks.classList.remove("active");
+        navLinks.classList.add("closing");
+    }
+
+});
+</script>
+
+</body>
+</html>
